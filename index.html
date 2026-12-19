@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DaF A1 – Kapitel 7: Café Waschsalon</title>
+  <title>DaF A1 – Kapitel 7: Kleider machen Freunde</title>
   <style>
     :root {
       --paper-bg: #ede9dd;
@@ -220,7 +220,18 @@
       .logo-area img { height: 40px; }
       .header-right { width: 100%; justify-content: space-between; }
     }
-  </style>
+  .pb{height:6px;background:#e6e0d1;border-radius:99px;margin-bottom:1.25rem;overflow:hidden}.pb i{display:block;height:100%;width:0;background:var(--brand-blue);transition:width .3s}
+.tip input{width:100%;padding:14px 16px;font-size:1.1rem;border:1px solid var(--border);border-radius:12px;background:#fff}
+.keys{display:flex;gap:8px;margin:10px 0}.key{width:48px;height:44px;font-size:1.2rem;border:1px solid var(--border);border-radius:8px;background:#f4f1e8;cursor:pointer}
+.btn-check{padding:12px 28px;border:0;border-radius:8px;background:var(--brand-blue);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;align-self:flex-start}
+.zone{min-height:56px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border:2px dashed var(--border);border-radius:12px;background:#fff}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}.tile{padding:10px 14px;font-size:1.05rem;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}.tile.on{background:rgba(0,135,193,.1);border-color:var(--brand-blue)}
+.hint{color:var(--muted);font-size:.9rem}.pu{font-size:1.1rem;font-weight:700}
+.res{text-align:left;margin:2rem 0}.res-row{padding:6px 0;border-bottom:1px solid var(--border)}.res-item{padding:12px;margin:8px 0;background:#f9f8f4;border:1px solid var(--border);border-radius:8px;font-size:.95rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap}.btn-sec{padding:12px 18px;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:.95rem;cursor:pointer}audio{width:100%}
+.textbox{white-space:pre-wrap;background:#fff;border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:1rem}
+.next-btn-container{position:sticky;bottom:72px;z-index:30;padding:10px 0;background:linear-gradient(to top,var(--surface) 75%,rgba(255,253,249,0))}
+</style>
 </head>
 <body>
   <!-- Wasserzeichen (Nur Mitte, Vordergrund) -->
@@ -246,7 +257,7 @@
           <img src="abs-logo.jpeg" alt="ABS Logo">
           <div class="title-area">
             <div class="badge">DaF kompakt neu A1 • Kapitel 7</div>
-            <h1>Café Waschsalon</h1>
+            <h1>Kleider machen Freunde</h1>
           </div>
         </div>
         
@@ -305,289 +316,9 @@
     © ABS-Sprachzentrum | Nr. 48 Angle Rue Maamora et Avenue Al Istiqlal, App. 3 | 14000 Kénitra
   </div>
 
-  <script>
-    const CATEGORIES = ["Alle Rubriken", "Hörverstehen", "Leseverstehen", "Grammatik", "Wortschatz", "Lückentext"];
-
-    const QUESTIONS = [
-      // --- HÖRVERSTEHEN (15 Fragen) ---
-      { id: 1, category: "Hörverstehen", prompt: "Was ist Max' Problem in Bonn?", audioText: "Max: Ich habe ein kleines Apartment in Bonn. Dort ist kein Platz für eine Waschmaschine. Und ich fahre nicht oft nach Hause, nach Siegen.", transcript: "Max: Ich habe ein kleines Apartment in Bonn. Dort ist kein Platz für eine Waschmaschine. Und ich fahre nicht oft nach Hause, nach Siegen.", options: ["Er hat keine Wohnung.", "Er hat keine Waschmaschine und wenig Platz.", "Er hat keine Kleidung.", "Er findet den Waschsalon nicht."], correctIndex: 1, explanation: "Max sagt: „Dort ist kein Platz für eine Waschmaschine.“" },
-      { id: 2, category: "Hörverstehen", prompt: "Welchen Vorschlag macht Frau Wald?", audioText: "Frau Wald: Gehen Sie doch in einen Waschsalon! Da können Sie waschen und trocknen.", transcript: "Frau Wald: Gehen Sie doch in einen Waschsalon! Da können Sie waschen und trocknen.", options: ["Er soll nach Siegen fahren.", "Er soll in einen Waschsalon gehen.", "Er soll sich eine Waschmaschine kaufen.", "Er soll bei ihr waschen."], correctIndex: 1, explanation: "Frau Wald rät ihm: „Gehen Sie doch in einen Waschsalon!“" },
-      { id: 3, category: "Hörverstehen", prompt: "Wie ist die Atmosphäre im Gespräch zwischen Max und Frau Wald?", audioText: "Max: Entschuldigen Sie, können Sie mir helfen? Ich bin neu hier. Frau Wald: Aber natürlich! Kein Problem.", transcript: "Max: Entschuldigen Sie, können Sie mir helfen? Ich bin neu hier. Frau Wald: Aber natürlich! Kein Problem.", options: ["Unfreundlich", "Professionell und freundlich", "Genervt", "Streng"], correctIndex: 1, explanation: "Die Kollegin hilft ihm freundlich und professionell." },
-      { id: 4, category: "Hörverstehen", prompt: "Was fragt Max Lena im Waschsalon?", audioText: "Max: Entschuldigung, können Sie mir das bitte erklären? Ich habe wirklich noch nie Wäsche gewaschen.", transcript: "Max: Entschuldigung, können Sie mir das bitte erklären? Ich habe wirklich noch nie Wäsche gewaschen.", options: ["Ob sie mit ihm ausgehen will.", "Ob sie ihm das Waschen erklären kann.", "Ob sie ihm Geld leiht.", "Ob sie seine Wäsche wäscht."], correctIndex: 1, explanation: "Max fragt höflich: „Können Sie mir das bitte erklären?“" },
-      { id: 5, category: "Hörverstehen", prompt: "Was muss man laut Lena zuerst machen?", audioText: "Lena: Zuerst müssen Sie alles sortieren. Waschen Sie Baumwolle und Wolle nicht zusammen!", transcript: "Lena: Zuerst müssen Sie alles sortieren. Waschen Sie Baumwolle und Wolle nicht zusammen!", options: ["Alles zusammenwaschen", "Die Wäsche sortieren", "Die Wäsche in den Trockner tun", "Das Waschmittel kaufen"], correctIndex: 1, explanation: "Lena sagt: „Zuerst müssen Sie alles sortieren.“" },
-      { id: 6, category: "Hörverstehen", prompt: "Wie äußert Max seine höfliche Bitte, als er etwas nicht versteht?", audioText: "Max: Entschuldigung, ich muss noch mal nachfragen.", transcript: "Max: Entschuldigung, ich muss noch mal nachfragen.", options: ["Er sagt: „Was?“", "Er sagt: „Entschuldigung, ich muss noch mal nachfragen.“", "Er sagt: „Wiederholen Sie das!“", "Er geht einfach weg."], correctIndex: 1, explanation: "Max sagt höflich: „Entschuldigung, ich muss noch mal nachfragen.“" },
-      { id: 7, category: "Hörverstehen", prompt: "Welche Kleidungsstücke nennt Lena im Gespräch?", audioText: "Lena: Hier ist ein rotes T-Shirt und eine blaue Jeans. Und das hier ist ein weißes Hemd.", transcript: "Lena: Hier ist ein rotes T-Shirt und eine blaue Jeans. Und das hier ist ein weißes Hemd.", options: ["Einen Anzug und eine Krawatte", "Ein rotes T-Shirt, eine blaue Jeans und ein weißes Hemd", "Nur Socken", "Einen Rock und eine Bluse"], correctIndex: 1, explanation: "Lena nennt ein rotes T-Shirt, eine blaue Jeans und ein weißes Hemd." },
-      { id: 8, category: "Hörverstehen", prompt: "Welche Farbe hat das T-Shirt, das Lena zeigt?", audioText: "Lena: Hier ist ein rotes T-Shirt.", transcript: "Lena: Hier ist ein rotes T-Shirt.", options: ["Blau", "Weiß", "Rot", "Schwarz"], correctIndex: 2, explanation: "Lena sagt: „Hier ist ein rotes T-Shirt.“" },
-      { id: 9, category: "Hörverstehen", prompt: "Welche Farbe hat die Jeans, die Lena zeigt?", audioText: "Lena: ... und eine blaue Jeans.", transcript: "Lena: ... und eine blaue Jeans.", options: ["Schwarz", "Blau", "Grün", "Gelb"], correctIndex: 1, explanation: "Lena sagt: „... eine blaue Jeans.“" },
-      { id: 10, category: "Hörverstehen", prompt: "Was für ein Kleidungsstück ist das weiße Stück, das Lena zeigt?", audioText: "Lena: Und das hier ist ein weißes Hemd.", transcript: "Lena: Und das hier ist ein weißes Hemd.", options: ["Eine Bluse", "Ein T-Shirt", "Ein Hemd", "Ein Pullover"], correctIndex: 2, explanation: "Lena sagt: „... ein weißes Hemd.“" },
-      { id: 11, category: "Hörverstehen", prompt: "Wie macht man laut Lena die Wäsche (bezüglich der Farben)?", audioText: "Lena: Waschen Sie helle und dunkle Farben nicht zusammen! Sonst werden die hellen Sachen bunt.", transcript: "Lena: Waschen Sie helle und dunkle Farben nicht zusammen! Sonst werden die hellen Sachen bunt.", options: ["Alles auf einmal waschen.", "Helle und dunkle Farben trennen.", "Nur mit kaltem Wasser waschen.", "Nur mit der Hand waschen."], correctIndex: 1, explanation: "Lena rät: „Waschen Sie helle und dunkle Farben nicht zusammen!“" },
-      { id: 12, category: "Hörverstehen", prompt: "Welche Modalpartikel betont einen Vorschlag?", audioText: "Frau Wald: Gehen Sie doch in einen Waschsalon!", transcript: "Frau Wald: Gehen Sie doch in einen Waschsalon!", options: ["mal", "doch", "bitte", "denn"], correctIndex: 1, explanation: "„Doch“ betont den Vorschlag (Gehen Sie doch...)." },
-      { id: 13, category: "Hörverstehen", prompt: "Welche Modalpartikel macht einen Vorschlag freundlicher?", audioText: "Frau Wald: Schauen Sie doch mal im Internet nach!", transcript: "Frau Wald: Schauen Sie doch mal im Internet nach!", options: ["doch", "mal", "denn", "aber"], correctIndex: 1, explanation: "„Mal“ macht den Vorschlag freundlicher und lockerer (Schauen Sie doch mal...)." },
-      { id: 14, category: "Hörverstehen", prompt: "Was ist Max' Beruf (laut Kapitel)?", audioText: "Max: Ich habe einen Job in Bonn gefunden.", transcript: "Max: Ich habe einen Job in Bonn gefunden.", options: ["Student", "Er hat einen Job in Bonn.", "Lehrer", "Schauspieler"], correctIndex: 1, explanation: "Er hat einen Job in Bonn gefunden (er ist Berufstätiger)." },
-      { id: 15, category: "Hörverstehen", prompt: "Wo hat Max vorher gewohnt?", audioText: "Max: Max Schneider hat bis jetzt bei seinen Eltern in Siegen gewohnt.", transcript: "Max: Max Schneider hat bis jetzt bei seinen Eltern in Siegen gewohnt.", options: ["In Bonn", "In Siegen bei seinen Eltern", "In Köln", "In Berlin"], correctIndex: 1, explanation: "Er hat „bis jetzt bei seinen Eltern in Siegen gewohnt“." },
-
-      // --- LESEVERSTEHEN (12 Fragen) ---
-      { id: 16, category: "Leseverstehen", prompt: "Lesen Sie die Webseite vom „Café Waschsalon“. Was kann man dort machen?", options: ["Nur waschen", "Waschen, trocknen, kopieren, ins Internet gehen, Snacks essen", "Nur Kaffee trinken", "Nur Konzerte hören"], correctIndex: 1, explanation: "Das Angebot umfasst waschen, trocknen, kopieren, WLAN, Getränke und Kulturveranstaltungen." },
-      { id: 17, category: "Leseverstehen", prompt: "Wie sind die Öffnungszeiten des Café Waschsalons?", options: ["Mo - Sa 8.30 - 22.00 Uhr", "Täglich 8.00 - 20.00 Uhr", "Nur am Wochenende", "Mo - Fr 9.00 - 18.00 Uhr"], correctIndex: 0, explanation: "Auf der Webseite steht: „Mo - Sa 8.30 - 22.00 Uhr“." },
-      { id: 18, category: "Leseverstehen", prompt: "Kann man sonntags im Café Waschsalon waschen?", options: ["Ja, von 10 bis 18 Uhr.", "Nein, es ist nur Mo-Sa geöffnet.", "Ja, aber nur nach Anmeldung.", "Ja, rund um die Uhr."], correctIndex: 1, explanation: "Die Öffnungszeiten gelten nur von Montag bis Samstag. Sonntag ist geschlossen." },
-      { id: 19, category: "Leseverstehen", prompt: "Wer ist die Inhaberin des Café Waschsalons?", options: ["Lena", "Frau Wald", "Mara Langer", "Max Schneider"], correctIndex: 2, explanation: "Auf der Webseite steht: „Inhaberin: Mara Langer“." },
-      { id: 20, category: "Leseverstehen", prompt: "Was gibt es im Café Waschsalon zu essen und zu trinken?", options: ["Nur Wasser", "Snacks, Säfte, Espresso, Milchkaffee, Tee", "Pizza und Pasta", "Nur Kuchen"], correctIndex: 1, explanation: "Im Text steht: „Essen Sie, trinken Sie: Snacks, Säfte, Espresso, Milchkaffee, Tee und und und ...“" },
-      { id: 21, category: "Leseverstehen", prompt: "Was für Veranstaltungen gibt es im Café Waschsalon?", options: ["Nur Kino", "Konzerte und Theater", "Nur Sprachkurse", "Nur Lesungen"], correctIndex: 1, explanation: "Auf der Webseite steht: „... bei unseren Veranstaltungen (Konzerte, Theater, ...)“" },
-      { id: 22, category: "Leseverstehen", prompt: "Wo ist der Café Waschsalon?", options: ["In Berlin", "In Bonn, Josefstraße 135", "In Siegen", "In München"], correctIndex: 1, explanation: "Die Adresse lautet: „Josefstraße 135, 53111 Bonn“." },
-      { id: 23, category: "Leseverstehen", prompt: "Was kann man mit dem WLAN machen?", options: ["Waschen", "Trocknen", "Surfen, mailen, chatten", "Kopieren"], correctIndex: 2, explanation: "Im Angebot steht: „WLAN (surfen, mailen, chatten ...)“" },
-      { id: 24, category: "Leseverstehen", prompt: "Was ist das Hauptangebot des „Café Waschsalon“?", options: ["Ein Restaurant", "Ein Waschsalon mit Café- und Internetangebot", "Eine Bibliothek", "Ein Supermarkt"], correctIndex: 1, explanation: "Es kombiniert Waschen mit Café (Kaffee, Snacks), Internet und Kultur." },
-      { id: 25, category: "Leseverstehen", prompt: "Welches Problem hat Max in Bonn?", options: ["Er findet keinen Job.", "Er hat kein Geld.", "Er hat kein Platz für eine Waschmaschine in seinem Apartment.", "Er hat keine Kleidung."], correctIndex: 2, explanation: "Im Text steht: „Dort ist kein Platz für eine Waschmaschine.“" },
-      { id: 26, category: "Leseverstehen", prompt: "Fährt Max oft nach Siegen zu seinen Eltern?", options: ["Ja, jedes Wochenende.", "Nein, er fährt nicht oft nach Hause.", "Ja, jeden Tag.", "Er weiß es noch nicht."], correctIndex: 1, explanation: "Max sagt: „Und ich fährt nicht oft nach Hause, nach Siegen.“" },
-      { id: 27, category: "Leseverstehen", prompt: "Was ist eine „Wäscherei“?", options: ["Ein Ort, an dem man Kleidung kauft.", "Ein Ort, an dem man Kleidung professionell waschen lassen kann.", "Ein Ort, an dem man Kleidung näht.", "Ein Ort, an dem man Kleidung bügelt."], correctIndex: 1, explanation: "In einer Wäscherei kann man seine Wäsche abgeben und waschen lassen." },
-
-      // --- GRAMMATIK (18 Fragen) ---
-      { id: 28, category: "Grammatik", prompt: "Imperativ mit „Sie“: „___ Sie doch ins Kino!“ (gehen)", options: ["Gehen", "Geht", "Gehe", "Gehst"], correctIndex: 0, explanation: "Formeller Imperativ mit „Sie“: Verb im Infinitiv + Sie (Gehen Sie)." },
-      { id: 29, category: "Grammatik", prompt: "Imperativ mit „wir“: „___ wir doch ein Picknick machen!“ (machen)", options: ["Machen", "Macht", "Mache", "Machst"], correctIndex: 0, explanation: "Imperativ mit „wir“: Verb im Infinitiv + wir (Machen wir)." },
-      { id: 30, category: "Grammatik", prompt: "Wo steht das Verb im Imperativ mit „Sie“?", options: ["Position 1", "Position 2", "Position 3", "Am Satzende"], correctIndex: 0, explanation: "Im Imperativ steht das Verb auf Position 1 (Gehen Sie...)." },
-      { id: 31, category: "Grammatik", prompt: "Wo stehen „Sie“ oder „wir“ im Imperativ?", options: ["Position 1", "Position 2", "Position 3", "Am Satzende"], correctIndex: 1, explanation: "Das Verb steht auf Position 1, das Pronomen (Sie/wir) auf Position 2." },
-      { id: 32, category: "Grammatik", prompt: "Imperativ mit trennbarem Verb: „___ Sie doch mal im Internet ___!“ (nachschauen)", options: ["Schauen ... nach", "Nachschauen ... ", "Schauen nach ... ", "Nach ... schauen"], correctIndex: 0, explanation: "Trennbare Vorsilbe steht am Satzende: „Schauen Sie doch mal im Internet nach!“" },
-      { id: 33, category: "Grammatik", prompt: "Welche Modalpartikel betont einen Vorschlag?", options: ["mal", "doch", "bitte", "denn"], correctIndex: 1, explanation: "„Doch“ macht den Vorschlag nachdrücklicher (Gehen Sie doch...)." },
-      { id: 34, category: "Grammatik", prompt: "Welche Modalpartikel macht einen Vorschlag freundlich?", options: ["doch", "mal", "denn", "aber"], correctIndex: 1, explanation: "„Mal“ macht den Vorschlag lockerer und freundlicher (Schauen Sie mal...)." },
-      { id: 35, category: "Grammatik", prompt: "Welcher Satz ist ein höflicher Imperativ mit „Sie“?", options: ["Helfen Sie mir!", "Hilf mir!", "Helfen wir mir!", "Helfen Sie doch mal mir!"], correctIndex: 3, explanation: "„Helfen Sie doch mal mir!“ ist durch die Partikeln „doch mal“ besonders höflich und freundlich." },
-      { id: 36, category: "Grammatik", prompt: "Welcher Satz ist ein Imperativ mit „wir“?", options: ["Gehen wir doch ins Restaurant!", "Gehen Sie ins Restaurant!", "Geh ins Restaurant!", "Wir gehen ins Restaurant."], correctIndex: 0, explanation: "Der Imperativ mit „wir“ fordert dazu auf, etwas gemeinsam zu tun: „Gehen wir doch...“" },
-      { id: 37, category: "Grammatik", prompt: "Welcher Satz ist grammatisch korrekt?", options: ["Versuchen wir das doch mal!", "Versuchen das wir doch mal!", "Versuchen wir doch mal das!", "Wir versuchen das doch mal!"], correctIndex: 0, explanation: "Verb auf Pos. 1, dann Pronomen (wir), dann Objekt: „Versuchen wir das doch mal!“" },
-      { id: 38, category: "Grammatik", prompt: "Höfliche Bitte: „___ Sie mir bitte helfen?“", options: ["Können", "Kann", "Könnt", "Kannst"], correctIndex: 0, explanation: "Formelle höfliche Bitte mit „Sie“: „Können Sie...?“" },
-      { id: 39, category: "Grammatik", prompt: "Höfliche Bitte: „___ Sie das bitte noch mal wiederholen?“", options: ["Können", "Kann", "Könnt", "Kannst"], correctIndex: 0, explanation: "Formelle höfliche Bitte: „Können Sie...?“" },
-      { id: 40, category: "Grammatik", prompt: "Was bedeutet der Satz „Gehen Sie doch in einen Waschsalon!“?", options: ["Es ist eine Frage.", "Es ist ein höflicher Vorschlag / eine Aufforderung.", "Es ist eine Vergangenheitsform.", "Es ist ein Wunsch."], correctIndex: 1, explanation: "Der Imperativ mit „doch“ ist eine freundliche Aufforderung." },
-      { id: 41, category: "Grammatik", prompt: "Was ist der Unterschied zwischen „Gehen Sie ins Kino“ und „Gehen wir ins Kino“?", options: ["Kein Unterschied", "„Sie“ ist formell (Aufforderung an andere), „wir“ schließt den Sprecher ein (gemeinsam).", "„wir“ ist unhöflich.", "„Sie“ ist für Freunde."], correctIndex: 1, explanation: "„Sie“ richtet sich an eine andere Person (formell). „wir“ bedeutet, dass der Sprecher mitkommt (let's go)." },
-      { id: 42, category: "Grammatik", prompt: "Imperativ mit trennbarem Verb: „___ Sie bitte das Formular ___!“ (ausfüllen)", options: ["Füllen ... aus", "Ausfüllen ... ", "Füllen aus ... ", "Aus ... füllen"], correctIndex: 0, explanation: "Trennbare Vorsilbe ans Satzende: „Füllen Sie bitte das Formular aus!“" },
-      { id: 43, category: "Grammatik", prompt: "Welche Modalpartikel passt: „Komm, ___ wir gehen ins Kino!“", options: ["doch", "mal", "denn", "aber"], correctIndex: 0, explanation: "„doch“ wird oft in Vorschlägen mit „wir“ verwendet, um die gemeinsame Aktion zu betonen." },
-      { id: 44, category: "Grammatik", prompt: "Welcher Imperativ ist korrekt?", options: ["Schauen Sie doch mal!", "Schauen doch Sie mal!", "Schauen mal Sie doch!", "Sie schauen doch mal!"], correctIndex: 0, explanation: "Verb (Schauen) auf Pos. 1, Pronomen (Sie) auf Pos. 2, Partikeln danach." },
-      { id: 45, category: "Grammatik", prompt: "Welcher Imperativ ist korrekt?", options: ["Machen wir doch mal eine Pause!", "Machen doch wir mal eine Pause!", "Machen wir eine Pause doch mal!", "Wir machen doch mal eine Pause!"], correctIndex: 0, explanation: "Verb (Machen) auf Pos. 1, Pronomen (wir) auf Pos. 2, dann Partikeln und Rest." },
-
-      // --- WORTSCHATZ (12 Fragen) ---
-      { id: 46, category: "Wortschatz", prompt: "Was ist ein „Anzug“?", options: ["Ein Kleidungsstück für Frauen.", "Ein Jackett und eine Hose aus demselben Stoff (für Männer).", "Ein Pullover.", "Ein T-Shirt."], correctIndex: 1, explanation: "Ein Anzug besteht aus Jackett und Hose, meist formell getragen." },
-      { id: 47, category: "Wortschatz", prompt: "Was ist eine „Bluse“?", options: ["Ein Hemd für Männer.", "Ein Kleidungsstück für Frauen (oberteil).", "Eine Hose.", "Ein Rock."], correctIndex: 1, explanation: "Eine Bluse ist ein feminines Oberteil, ähnlich einem Hemd." },
-      { id: 48, category: "Wortschatz", prompt: "Was ist ein „Hemd“?", options: ["Ein Oberteil mit Knöpfen und Kragen.", "Eine Hose.", "Ein Rock.", "Eine Jacke."], correctIndex: 0, explanation: "Ein Hemd hat typischerweise Knöpfe, Kragen und oft lange Ärmel." },
-      { id: 49, category: "Wortschatz", prompt: "Was ist ein „Kleid“?", options: ["Eine Hose.", "Ein Kleidungsstück, das Oberteil und Rock in einem ist.", "Eine Jacke.", "Ein Pullover."], correctIndex: 1, explanation: "Ein Kleid bedeckt den Oberkörper und die Beine (als Rock)." },
-      { id: 50, category: "Wortschatz", prompt: "Was ist ein „Pullover“?", options: ["Ein langärmeliges Oberteil aus Wolle oder Baumwolle.", "Eine kurze Hose.", "Ein Hemd.", "Ein Mantel."], correctIndex: 0, explanation: "Ein Pullover wird über den Kopf gezogen und hält warm." },
-      { id: 51, category: "Wortschatz", prompt: "Was sind „Socken“?", options: ["Schuhe", "Kurze Strümpfe für die Füße", "Handschuhe", "Ein Gürtel"], correctIndex: 1, explanation: "Socken trägt man an den Füßen in Schuhen." },
-      { id: 52, category: "Wortschatz", prompt: "Was ist ein „Rock“?", options: ["Ein Kleidungsstück für die Beine, das nicht zwischen den Beinen getrennt ist.", "Eine Hose.", "Ein Hemd.", "Eine Mütze."], correctIndex: 0, explanation: "Ein Rock ist ein Beinkleid, das oft von Frauen getragen wird." },
-      { id: 53, category: "Wortschatz", prompt: "Was ist eine „Krawatte“?", options: ["Ein Gürtel", "Ein schmales Stoffband, das um den Hals gebunden wird (zum Hemd/Anzug).", "Eine Mütze", "Ein Schal"], correctIndex: 1, explanation: "Die Krawatte gehört zur formellen Kleidung von Männern." },
-      { id: 54, category: "Wortschatz", prompt: "Was ist „Unterwäsche“?", options: ["Kleidung, die man direkt auf der Haut trägt (z.B. Unterhemd, Unterhose).", "Ein Mantel.", "Ein Pullover.", "Eine Hose."], correctIndex: 0, explanation: "Unterwäsche (Unterhemd, Unterhose) trägt man unter der normalen Kleidung." },
-      { id: 55, category: "Wortschatz", prompt: "Welche Farbe ist „türkis“?", options: ["Ein Blau-Grün", "Ein helles Rot", "Ein dunkles Lila", "Ein helles Gelb"], correctIndex: 0, explanation: "Türkis ist ein Farbton zwischen Blau und Grün." },
-      { id: 56, category: "Wortschatz", prompt: "Welche Farbe ist „beige“?", options: ["Ein helles Braun / Sandfarbe", "Ein kräftiges Rot", "Ein dunkles Blau", "Ein leuchtendes Grün"], correctIndex: 0, explanation: "Beige ist eine helle, sandige Farbe." },
-      { id: 57, category: "Wortschatz", prompt: "Was bedeutet „Wäsche“?", options: ["Kleidung, die gewaschen werden muss oder gerade gewaschen wurde.", "Ein Möbelstück.", "Ein Lebensmittel.", "Ein Werkzeug."], correctIndex: 0, explanation: "Wäsche bezeichnet Textilien (Kleidung, Handtücher, Bettwäsche), die gewaschen werden." },
-
-      // --- LÜCKENTEXT (8 Fragen) ---
-      { id: 58, category: "Lückentext", prompt: "Ergänzen Sie den Imperativ (Sie): „___ Sie doch ins Kino!“ (gehen)", options: ["Gehen", "Geht", "Gehe", "Gehst"], correctIndex: 0, explanation: "Formeller Imperativ mit Sie: Gehen Sie." },
-      { id: 59, category: "Lückentext", prompt: "Ergänzen Sie den Imperativ (wir): „___ wir doch ein Picknick machen!“ (machen)", options: ["Machen", "Macht", "Mache", "Machst"], correctIndex: 0, explanation: "Imperativ mit wir: Machen wir." },
-      { id: 60, category: "Lückentext", prompt: "Ergänzen Sie das trennbare Verb: „___ Sie doch mal im Internet ___!“ (nachschauen)", options: ["Schauen ... nach", "Nachschauen ... ", "Schauen nach ... ", "Nach ... schauen"], correctIndex: 0, explanation: "Trennbare Vorsilbe ans Satzende: Schauen Sie ... nach." },
-      { id: 61, category: "Lückentext", prompt: "Ergänzen Sie die höfliche Bitte: „___ Sie mir bitte helfen?“", options: ["Können", "Kann", "Könnt", "Kannst"], correctIndex: 0, explanation: "Höfliche formelle Bitte: Können Sie...?" },
-      { id: 62, category: "Lückentext", prompt: "Ergänzen Sie das Kleidungsstück: „Ein ___ ist ein Oberteil mit Knöpfen und Kragen.“", options: ["Hemd", "Rock", "Kleid", "Pullover"], correctIndex: 0, explanation: "Das Hemd hat Knöpfe und einen Kragen." },
-      { id: 63, category: "Lückentext", prompt: "Ergänzen Sie die Farbe: „Die Jeans ist ___ .“ (dunkelblau)", options: ["dunkelblau", "dunkelrot", "hellblau", "schwarz"], correctIndex: 0, explanation: "Jeans sind typischerweise dunkelblau." },
-      { id: 64, category: "Lückentext", prompt: "Ergänzen Sie den Imperativ (Sie): „___ Sie bitte das Formular ___!“ (ausfüllen)", options: ["Füllen ... aus", "Ausfüllen ... ", "Füllen aus ... ", "Aus ... füllen"], correctIndex: 0, explanation: "Trennbare Vorsilbe ans Satzende: Füllen Sie ... aus." },
-      { id: 65, category: "Lückentext", prompt: "Ergänzen Sie die Modalpartikel: „Komm, ___ wir gehen ins Kino!“", options: ["doch", "mal", "denn", "aber"], correctIndex: 0, explanation: "„doch“ betont den Vorschlag." }
-    ];
-
-    let activeCategory = "Alle Rubriken";
-    let filteredQuestions = [...QUESTIONS];
-    let currentIndex = 0;
-    let score = 0;
-    let answered = false;
-
-    const categoryTabsEl = document.getElementById("category-tabs");
-    const qNumEl = document.getElementById("q-num");
-    const qCatEl = document.getElementById("q-cat");
-    const qTextEl = document.getElementById("q-text");
-    const optionsContainer = document.getElementById("options-container");
-    const feedbackContainer = document.getElementById("feedback-container");
-    const nextBtn = document.getElementById("next-btn");
-    const audioContainer = document.getElementById("audio-container");
-    const scoreValEl = document.getElementById("score-val");
-    const maxScoreValEl = document.getElementById("max-score-val");
-    const questionView = document.getElementById("question-view");
-    const resultView = document.getElementById("result-view");
-    const finalScoreEl = document.getElementById("final-score");
-    const finalMaxEl = document.getElementById("final-max");
-
-    function renderCategories() {
-      categoryTabsEl.innerHTML = "";
-      CATEGORIES.forEach(cat => {
-        const count = cat === "Alle Rubriken" ? QUESTIONS.length : QUESTIONS.filter(q => q.category === cat).length;
-        const btn = document.createElement("button");
-        btn.className = "cat-btn " + (activeCategory === cat ? "active" : "");
-        btn.textContent = `${cat} (${count})`;
-        btn.onclick = () => {
-          activeCategory = cat;
-          filterQuestions();
-          renderCategories();
-        };
-        categoryTabsEl.appendChild(btn);
-      });
-    }
-
-    function filterQuestions() {
-      if (activeCategory === "Alle Rubriken") {
-        filteredQuestions = [...QUESTIONS];
-      } else {
-        filteredQuestions = QUESTIONS.filter(q => q.category === activeCategory);
-      }
-      currentIndex = 0;
-      score = 0;
-      scoreValEl.textContent = "0";
-      maxScoreValEl.textContent = filteredQuestions.length;
-      renderQuestion();
-    }
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
-
-    function playAudio(text) {
-      if (!("speechSynthesis" in window)) return;
-      stopSpeech();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = "de-DE";
-      utterance.rate = 0.9;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function renderQuestion() {
-      if (currentIndex >= filteredQuestions.length) {
-        showResult();
-        return;
-      }
-
-      answered = false;
-      const q = filteredQuestions[currentIndex];
-
-      qNumEl.textContent = `Frage ${currentIndex + 1} / ${filteredQuestions.length}`;
-      qCatEl.textContent = q.category;
-      qTextEl.textContent = q.prompt;
-
-      audioContainer.innerHTML = "";
-      if (q.audioText && q.transcript) {
-        const audioBox = document.createElement("div");
-        audioBox.className = "audio-box";
-        
-        const ctrl = document.createElement("div");
-        ctrl.className = "audio-controls";
-        
-        const listenBtn = document.createElement("button");
-        listenBtn.className = "audio-btn primary";
-        listenBtn.textContent = "Hören";
-        listenBtn.onclick = () => playAudio(q.audioText);
-        
-        const transBtn = document.createElement("button");
-        transBtn.className = "audio-btn";
-        transBtn.textContent = "Transkript anzeigen";
-        
-        const transDiv = document.createElement("div");
-        transDiv.className = "transcript";
-        transDiv.textContent = q.transcript;
-        
-        transBtn.onclick = () => {
-          if (transDiv.style.display === "none" || transDiv.style.display === "") {
-            transDiv.style.display = "block";
-            transBtn.textContent = "Transkript ausblenden";
-          } else {
-            transDiv.style.display = "none";
-            transBtn.textContent = "Transkript anzeigen";
-          }
-        };
-
-        ctrl.appendChild(listenBtn);
-        ctrl.appendChild(transBtn);
-        audioBox.appendChild(ctrl);
-        audioBox.appendChild(transDiv);
-        audioContainer.appendChild(audioBox);
-      }
-
-      optionsContainer.innerHTML = "";
-      const letters = ["A", "B", "C", "D"];
-      
-      q.options.forEach((opt, i) => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${opt}</span>`;
-        btn.onclick = () => checkAnswer(i);
-        optionsContainer.appendChild(btn);
-      });
-
-      feedbackContainer.innerHTML = "";
-      nextBtn.style.display = "none";
-      questionView.style.display = "block";
-      resultView.style.display = "none";
-    }
-
-    function checkAnswer(selectedIndex) {
-      if (answered) return;
-      answered = true;
-      
-      const q = filteredQuestions[currentIndex];
-      const allBtns = optionsContainer.querySelectorAll(".opt-btn");
-      const letters = ["A", "B", "C", "D"];
-      
-      allBtns.forEach((btn, i) => {
-        btn.disabled = true;
-        if (i === q.correctIndex) {
-          btn.classList.add("correct");
-        } else if (i === selectedIndex && selectedIndex !== q.correctIndex) {
-          btn.classList.add("wrong");
-        } else {
-          btn.classList.add("disabled");
-        }
-      });
-
-      const isCorrect = selectedIndex === q.correctIndex;
-      if (isCorrect) {
-        score++;
-        scoreValEl.textContent = score;
-      }
-
-      const fb = document.createElement("div");
-      fb.className = "feedback " + (isCorrect ? "ok" : "err");
-      fb.innerHTML = `
-        <div class="head">${isCorrect ? "Richtig gelöst! (+1 Punkt)" : `Nicht ganz – richtig ist ${letters[q.correctIndex]}: „${q.options[q.correctIndex]}“.`}</div>
-        <div class="desc">${q.explanation}</div>
-      `;
-      feedbackContainer.appendChild(fb);
-
-      nextBtn.style.display = "inline-block";
-    }
-
-    function nextQuestion() {
-      stopSpeech();
-      currentIndex++;
-      if (currentIndex < filteredQuestions.length) {
-        renderQuestion();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      } else {
-        showResult();
-      }
-    }
-
-    function showResult() {
-      questionView.style.display = "none";
-      resultView.style.display = "block";
-      finalScoreEl.textContent = score;
-      finalMaxEl.textContent = filteredQuestions.length;
-    }
-
-    function restartQuiz() {
-      stopSpeech();
-      currentIndex = 0;
-      score = 0;
-      scoreValEl.textContent = "0";
-      maxScoreValEl.textContent = filteredQuestions.length;
-      questionView.style.display = "block";
-      resultView.style.display = "none";
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    nextBtn.onclick = nextQuestion;
-    document.getElementById("reset-btn").onclick = restartQuiz;
-
-    // Initial starten
-    renderCategories();
-    renderQuestion();
-  </script>
+  <script src="fragen.js"></script>
+<script src="texte.js"></script>
+<script src="hoertexte.js"></script>
+<script src="quiz.js"></script>
 </body>
 </html>
